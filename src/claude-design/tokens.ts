@@ -139,6 +139,12 @@ export interface RadiusTokens {
   sm: string;
   pill: string;
   progress: string;
+  /** Menus, dropdown lists, the scope tree. */
+  menu?: string;
+  /** Floating panels and modals. */
+  panel?: string;
+  /** The floating app rail. */
+  rail?: string;
 }
 
 // ============================================================================
@@ -148,6 +154,9 @@ export interface RadiusTokens {
 export interface ShadowTokens {
   card: string;
   dropdown: string;
+  panel?: string;
+  menu?: string;
+  rail?: string;
 }
 
 // ============================================================================
@@ -157,6 +166,29 @@ export interface ShadowTokens {
 export interface LayoutTokens {
   sidebarWidth: string;
   heroHeight: string;
+  leftPanelWidth?: string;
+  rightPanelWidth?: string;
+  edgeRailWidth?: string;
+  panelHandle?: string;
+  panelGap?: string;
+  blurGlass?: string;
+}
+
+// ============================================================================
+// SHELL TOKENS (shared Nox/Xcamp shell, Dec 2026)
+// ============================================================================
+
+export type ShellTokenName =
+  | "glass" | "glass-strong" | "menu" | "field" | "control-line" | "menu-line"
+  | "link" | "selection" | "selection-strong" | "tag" | "goal"
+  | "danger" | "danger-text" | "danger-surface" | "scrim";
+
+export type ShellSet = Record<ShellTokenName, string>;
+
+export interface ShellTokens {
+  description: string;
+  usage: Record<ShellTokenName, string>;
+  presets: Record<"nox" | "xcamp", { light: ShellSet; dark: ShellSet }>;
 }
 
 // ============================================================================
@@ -192,6 +224,8 @@ export interface DesignTokens {
   shadows: ShadowTokens;
   layout: LayoutTokens;
   motion: MotionTokens;
+  /** Additive (v1.1.0): per-preset, per-mode shell colours keyed by CSS name. */
+  shell?: ShellTokens;
 }
 
 // ============================================================================
