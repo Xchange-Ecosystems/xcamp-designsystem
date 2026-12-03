@@ -32,6 +32,19 @@ This project uses the xcamp design system. Rules:
 
 ---
 
+## Shell tokens (v1.1.0, shared Nox and Xcamp)
+
+Added on 3 Dec 2026 from the Nox Home prototype. Nox adopts them first; Xcamp follows in its rework. They are **additive**: `themes.light` and `themes.dark` are unchanged, so existing consumers keep working.
+
+- `tokens.json` → `shell.presets.<nox|xcamp>.<light|dark>`: 15 colours keyed by CSS custom property name. They are `glass`, `glass-strong`, `menu`, `field`, `control-line`, `menu-line`, `link`, `selection`, `selection-strong`, `tag`, `goal`, `danger`, `danger-text`, `danger-surface` and `scrim`. What each one is for is in `shell.usage`.
+- `radius.menu` 14px, `radius.panel` 20px, `radius.rail` 26px.
+- `shadows.panel`, `shadows.menu`, `shadows.rail`.
+- `layout.leftPanelWidth`, `rightPanelWidth`, `edgeRailWidth`, `panelHandle`, `panelGap`, `blurGlass`.
+
+The visual reference is the "Nox" design system in Claude Design (tokens, components and guidelines).
+
+---
+
 ## Token quick-reference
 
 ### Backgrounds
